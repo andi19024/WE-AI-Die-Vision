@@ -6,7 +6,7 @@
 - WE Connect: freiwillige Vernetzung und Gemeinschaftsprojekte.
 - WE Reflect: Unterstützung bei Perspektivwechsel und Konflikten.
 - WE Knowledge: überprüfbare Wissensbasis.
-- WE Compute: freiwillig bereitgestellte Rechenleistung.
+- WE Compute: freiwillige Rechenleistung; derzeit nur ein [Architekturvorschlag](DISTRIBUTED-COMPUTING.md), keine Worker-Implementierung.
 - WE Privacy: Datenschutz, Einwilligung und Nutzerkontrolle.
 - WE Governance: transparente Regeln und menschliche Aufsicht.
 
@@ -14,7 +14,7 @@
 
 1. Manifest und Grundsätze auf GitHub veröffentlichen; Lizenz und Namensrechte prüfen.
 2. Lokalen Prototyp mit geeignetem offenem Sprachmodell entwickeln.
-3. Autorisierte, isolierte Rechenaufgaben auf wenigen freiwilligen Rechnern erproben; Ressourcenlimits und Abschaltung testen.
+3. Erst nach öffentlicher Prüfung des Architekturvorschlags, unabhängiger Sicherheitsprüfung und Erfüllung der Freigabekriterien in [WE Compute](DISTRIBUTED-COMPUTING.md) autorisierte, isolierte Rechenaufgaben auf wenigen freiwilligen Rechnern erproben; Einwilligung, Ressourcenlimits und Abschaltung testen.
 4. Sicherheit, Datenschutz, Ergebnisqualität und Energieverbrauch untersuchen.
 5. Freiwillige Pilotprojekte mit Erwachsenen durchführen und Ergebnisse dokumentieren.
 6. Erst nach Sicherheitsprüfung eine größere öffentliche Erprobung erwägen.

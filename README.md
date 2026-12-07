@@ -35,8 +35,9 @@ may be inaccurate. See [installation and Pages](INSTALL.md) and
 
 The [roadmap](ROADMAP.md) is aspirational. No distributed compute network,
 consensus, sandboxed worker, shared voting, or privacy guarantee for untrusted
-computations is implemented. An architecture proposal is being reviewed
-separately before implementation. The proposed Apache-2.0 text is in
+computations is implemented. The [WE Compute architecture proposal](DISTRIBUTED-COMPUTING.md)
+documents requirements for a future voluntary, isolated pilot and is not
+implemented. The proposed Apache-2.0 text is in
 `LICENSE.proposed`; maintainers and rights holders must approve licensing
 before it can be adopted. Model and data licenses require separate review.
 Do not treat this proposal as a grant of rights.
