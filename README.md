@@ -1,16 +1,42 @@
-# WE AI – Genesis v0.3
-Responsibility is Power. One Humanity. Shared Responsibility.
+# WE AI – Responsibility is Power
 
-Python 3.10+; keine zusätzlichen Python-Pakete nötig.
+One Humanity. Shared Responsibility. [Vision](VISION.md) and
+[principles](PRINCIPLES.md) describe the commitment to freedom, privacy,
+voluntary participation and human self-determination.
 
-## Start
-- `python automation.py` – einmalige lokale Prüfung und Bericht in status.json.
-- `python automation.py --repeat --interval 3600` – stündliche Prüfung, Ctrl+C beendet sie. Kein Autostart.
-- `python -m unittest -v` – lokale Tests.
-- Optional: Ollama installieren, `ollama pull qwen2.5:1.5b`, `python app.py`, http://127.0.0.1:8766 öffnen.
+This repository contains experimental, independent local prototypes:
 
-## GitHub
-Workflow .github/workflows/tests.yml muss im Repository-Stamm liegen. Bei Upload in einen Unterordner müssen Workflow und Arbeitsverzeichnis angepasst werden. Bestehende Vision nicht überschreiben. Actions müssen aktiviert sein. Der Workflow testet, veröffentlicht aber nichts.
+- `index.html`: a static democracy demonstration; proposals and test votes
+  remain in the browser when localStorage is available. It is not a shared
+  voting system and does not provide AI.
+- `app.py`: a loopback-only chat interface for an already installed Ollama
+  model. It is not part of the static Pages demo.
+- `automation.py`: an explicitly started local health check and fixed
+  computation. It does not start remote workers or modify code.
 
-## Grenzen
-Lokale feste Rechenaufgabe, kein verteiltes Netzwerk. Statusbericht wird überschrieben, keine Chatdaten darin. Vorschläge sind regelbasiert, keine autonome KI-Entwicklung. Kein automatischer Code-Download, keine Selbstverbreitung, kein öffentlicher Serverbetrieb. Chat aus v0.2 übernommen; Inferenz nicht geprüft. Keine umfassende Sicherheitsprüfung. Lizenzentscheidung offen. Nur eine Scheduler-Instanz gleichzeitig starten.
+## Run and test locally
+
+Python 3.10+ is required; no additional Python packages are needed.
+
+```sh
+python -m unittest -v
+python automation.py
+python automation.py --repeat --interval 3600  # stop with Ctrl+C
+```
+
+The scheduler overwrites `status.json`; run only one instance. For optional
+chat, install Ollama separately, obtain a model such as `qwen2.5:1.5b` after
+checking its license, run `python app.py`, and open
+http://127.0.0.1:8766. Prompts are sent to the local Ollama service; AI output
+may be inaccurate. See [installation and Pages](INSTALL.md) and
+[security limitations](SECURITY.md).
+
+## Development status
+
+The [roadmap](ROADMAP.md) is aspirational. No distributed compute network,
+consensus, sandboxed worker, shared voting, or privacy guarantee for untrusted
+computations is implemented. An architecture proposal is being reviewed
+separately before implementation. The proposed Apache-2.0 text is in
+`LICENSE.proposed`; maintainers and rights holders must approve licensing
+before it can be adopted. Model and data licenses require separate review.
+Do not treat this proposal as a grant of rights.

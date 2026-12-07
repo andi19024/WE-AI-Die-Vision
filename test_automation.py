@@ -1,4 +1,7 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import automation
 class Tests(unittest.TestCase):
@@ -14,4 +17,15 @@ class Tests(unittest.TestCase):
         self.assertFalse(r['code_changes'])
         self.assertEqual(r['remote_workers'],0)
         self.assertTrue(r['suggestions'])
+    def test_write_report_does_not_follow_fixed_temp_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / 'untouched'
+            target.write_text('original', encoding='utf-8')
+            (root / 'status.tmp').symlink_to(target)
+            with patch('automation.ROOT', root):
+                automation.write_report({'ok': True})
+            self.assertEqual(target.read_text(encoding='utf-8'), 'original')
+            self.assertEqual(json.loads((root / 'status.json').read_text()), {'ok': True})
+            self.assertEqual(list(root.glob('.status-*.tmp')), [])
 if __name__=='__main__': unittest.main()
