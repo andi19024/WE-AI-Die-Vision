@@ -14,3 +14,6 @@ Workflow .github/workflows/tests.yml muss im Repository-Stamm liegen. Bei Upload
 
 ## Grenzen
 Lokale feste Rechenaufgabe, kein verteiltes Netzwerk. Statusbericht wird überschrieben, keine Chatdaten darin. Vorschläge sind regelbasiert, keine autonome KI-Entwicklung. Kein automatischer Code-Download, keine Selbstverbreitung, kein öffentlicher Serverbetrieb. Chat aus v0.2 übernommen; Inferenz nicht geprüft. Keine umfassende Sicherheitsprüfung. Lizenzentscheidung offen. Nur eine Scheduler-Instanz gleichzeitig starten.
+
+## Distributed computing
+There is no worker network or remote job execution in this repository. The [WE Compute proposal](DISTRIBUTED-COMPUTING.md) documents requirements for any future voluntary, isolated pilot; it is a design document, not implemented functionality.
