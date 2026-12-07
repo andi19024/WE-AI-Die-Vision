@@ -1,5 +1,5 @@
 """Explicitly started, local-only scheduler. No arbitrary commands or remote jobs."""
-import argparse, datetime, json, shutil, time, urllib.request
+import argparse, datetime, json, shutil, tempfile, time, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
@@ -25,6 +25,19 @@ def cycle():
             'suggestions': ([] if status['ollama_reachable'] else ['Check local Ollama installation if chat is needed.']),
             'remote_workers': 0, 'code_changes': False}
 
+def write_report(report):
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(
+                mode='w', encoding='utf-8', dir=ROOT, prefix='.status-',
+                suffix='.tmp', delete=False) as file:
+            temp = Path(file.name)
+            json.dump(report, file, indent=2)
+        temp.replace(ROOT / 'status.json')
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repeat', action='store_true', help='Repeat until Ctrl+C')
@@ -34,10 +47,7 @@ def main():
     try:
         while True:
             report = cycle()
-            output = ROOT / 'status.json'
-            temp = ROOT / 'status.tmp'
-            temp.write_text(json.dumps(report, indent=2), encoding='utf-8')
-            temp.replace(output)
+            write_report(report)
             print(json.dumps(report, indent=2), flush=True)
             if not a.repeat: break
             time.sleep(a.interval)
