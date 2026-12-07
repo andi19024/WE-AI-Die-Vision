@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WE AI – Local chat</title>
+  <style>
+    body { background: #101f24; color: #eef8f6; font: 17px system-ui; max-width: 680px; margin: auto; padding: 24px; }
+    h1 { color: #80dfc9; }
+    label { display: block; margin-top: 16px; }
+    input, textarea, select, button { box-sizing: border-box; font: inherit; padding: 12px; border-radius: 8px; width: 100%; margin-top: 6px; }
+    button { background: #80dfc9; color: #102124; border: 0; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>WE AI – Local chat</h1>
+  <p>Messages are sent to Ollama on this device. The model must already be installed. AI responses can be inaccurate.</p>
+  <form id="chat">
+    <label for="model">Ollama model</label>
+    <input id="model" value="qwen2.5:1.5b" maxlength="100" required>
+    <label for="lang">Response language</label>
+    <select id="lang"><option value="en">English</option><option value="de">Deutsch</option></select>
+    <label for="prompt">Message</label>
+    <textarea id="prompt" maxlength="4000" required></textarea>
+    <button id="submit">Send to local model</button>
+  </form>
+  <pre id="result" role="status" aria-live="polite"></pre>
+  <script nonce="__NONCE__">
+    const form = document.getElementById('chat');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('submit');
+      button.disabled = true;
+      result.textContent = 'Waiting for the local model…';
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'X-WE-Token': '__TOKEN__'},
+          body: JSON.stringify({
+            model: document.getElementById('model').value,
+            lang: document.getElementById('lang').value,
+            prompt: document.getElementById('prompt').value
+          })
+        });
+        const data = await response.json();
+        result.textContent = response.ok ? data.answer : data.error;
+      } catch (error) {
+        result.textContent = 'Could not reach the local WE AI server.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
